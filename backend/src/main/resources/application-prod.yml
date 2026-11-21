@@ -1,0 +1,19 @@
+# Perfil "prod": produção. Ativa com SPRING_PROFILES_ACTIVE=prod.
+
+logging:
+  # Logs estruturados em JSON (formato ECS) → fáceis de pesquisar em Grafana Loki, ELK, etc.
+  structured:
+    format:
+      console: ecs
+  level:
+    root: INFO
+
+management:
+  # Métricas e health numa porta separada, que não se expõe à internet.
+  server:
+    port: ${MANAGEMENT_PORT:8081}
+
+languify:
+  translation:
+    # Em produção não queremos o fornecedor "mock" como último recurso.
+    providers: ${TRANSLATION_PROVIDERS:llm,deepl,libretranslate}

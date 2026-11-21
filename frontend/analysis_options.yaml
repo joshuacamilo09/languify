@@ -1,0 +1,11 @@
+# Regras de análise estática (flutter analyze): base recomendada pela equipa do Flutter.
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    avoid_print: true
+    prefer_single_quotes: true

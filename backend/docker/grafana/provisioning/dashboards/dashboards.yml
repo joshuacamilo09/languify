@@ -1,0 +1,8 @@
+# Carrega os dashboards JSON da pasta /var/lib/grafana/dashboards.
+apiVersion: 1
+providers:
+  - name: languify
+    folder: Languify
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

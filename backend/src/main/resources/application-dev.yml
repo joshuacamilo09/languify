@@ -1,0 +1,8 @@
+# Perfil "dev": desenvolvimento local.
+# Ativo por defeito (spring.profiles.default=dev no application.yml).
+
+logging:
+  level:
+    com.joshuacamilo.languify: DEBUG
+    # Mete a "true"/DEBUG se quiseres ver o SQL gerado pelo Hibernate.
+    org.hibernate.SQL: INFO

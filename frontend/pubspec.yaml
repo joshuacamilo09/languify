@@ -1,0 +1,62 @@
+# pubspec.yaml — "receita" da app Flutter (equivalente ao pom.xml do backend).
+#
+#   flutter pub get     → descarrega as dependências
+#   flutter run         → corre no emulador/telemóvel
+#   flutter test        → corre os testes
+name: languify_app
+description: Languify — conversação e tradução por voz em tempo real.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Estado da app (providers) — sem geração de código.
+  flutter_riverpod: ^2.6.1
+  # Navegação declarativa (rotas, redirecionamento para login).
+  go_router: ^14.2.0
+  # Cliente HTTP com interceptors (token + refresh automático).
+  dio: ^5.7.0
+  # Guarda os tokens no Keychain (iOS) / Keystore (Android), nunca em texto simples.
+  flutter_secure_storage: ^9.2.2
+  # Cliente STOMP sobre WebSocket (tempo real).
+  stomp_dart_client: ^2.0.0
+  # Gravação de áudio (m4a/AAC).
+  record: ^6.2.1
+  path_provider: ^2.1.4
+  # Ler traduções em voz alta (TTS do próprio telemóvel, grátis).
+  flutter_tts: ^4.0.2
+  # GPS (só com consentimento).
+  geolocator: ^13.0.1
+  # Mapa com tiles do OpenStreetMap (grátis, sem chave).
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  # Login social.
+  google_sign_in: ^6.2.1
+  sign_in_with_apple: ^6.1.0
+
+  # --- Interface (design "Languify · Legenda") ---
+  # Atkinson Hyperlegible + Noto Sans (japonês, chinês, árabe). Descarrega e guarda em cache;
+  # para funcionar offline desde o 1.º arranque, ver "Fontes" no README.
+  google_fonts: ^6.2.1
+  # Ícones do design (SVG de traço, desenhados a 24×24).
+  flutter_svg: ^2.0.10
+  # Saber se há internet (banners "Sem ligação").
+  connectivity_plus: ^6.0.5
+  # Guardar pequenas preferências locais (onboarding visto, língua escolhida antes do login).
+  shared_preferences: ^2.3.2
+  # Partilhar/guardar o ficheiro da exportação de dados.
+  share_plus: ^10.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,13 @@
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Sistema
+.DS_Store
+__MACOSX/
+
+# Segredos (por segurança, também na raiz)
+.env
+.env.*
+!.env.example

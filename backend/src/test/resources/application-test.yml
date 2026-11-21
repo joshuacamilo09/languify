@@ -1,0 +1,27 @@
+# Perfil "test": usado por todos os testes (@ActiveProfiles("test")).
+# A BD e o Redis vêm do Testcontainers (@ServiceConnection), por isso não há URLs aqui.
+
+languify:
+  security:
+    jwt:
+      # Segredo SÓ para testes (não é usado em mais lado nenhum).
+      secret: N5NTLQcXVruKkeXvL7VK7Hnwy9SjdogAxe2Tcz0iUEoDQmSk3JfIgD0JWq2AzIWd
+  translation:
+    providers: mock
+  speech:
+    provider: mock
+  agent:
+    enabled: false
+  rate-limit:
+    enabled: false
+  location:
+    reverse-geocoding-enabled: false
+
+spring:
+  ai:
+    openai:
+      api-key: test-key
+
+logging:
+  level:
+    com.joshuacamilo.languify: INFO

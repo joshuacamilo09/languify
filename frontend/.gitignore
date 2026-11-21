@@ -1,0 +1,29 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+coverage/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# iOS/Android gerados
+ios/Pods/
+ios/.symlinks/
+android/.gradle/
+android/local.properties
+*.jks
+*.keystore
+key.properties
+
+# Firebase (não versionar se o repo for público)
+google-services.json
+GoogleService-Info.plist
+
+.DS_Store

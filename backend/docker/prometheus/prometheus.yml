@@ -1,0 +1,9 @@
+# O Prometheus vai buscar métricas à API a cada 15 s.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: languify-api
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["api:8080"]

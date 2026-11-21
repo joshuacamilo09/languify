@@ -1,0 +1,21 @@
+# Build
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Segredos — NUNCA vão para o git
+.env
+.env.*
+!.env.example
+*-firebase-adminsdk-*.json
+secrets/
+
+# Sistema
+.DS_Store
+__MACOSX/
+*.log

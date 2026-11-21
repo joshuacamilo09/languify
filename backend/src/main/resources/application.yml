@@ -1,0 +1,208 @@
+# =====================================================================
+# application.yml — configuração base da app (vale para todos os perfis).
+#
+# Regra de ouro: NENHUM segredo vive aqui. Tudo o que é sensível vem de
+# variáveis de ambiente (ou do ficheiro .env, que está no .gitignore).
+# A sintaxe ${NOME:valor} significa "usa a variável NOME; se não existir, usa valor".
+#
+# Perfis:
+#   dev  → desenvolvimento local (default)
+#   prod → produção (logs em JSON, métricas numa porta separada)
+#   test → testes automáticos (src/test/resources/application-test.yml)
+# =====================================================================
+
+spring:
+  application:
+    name: languify
+  profiles:
+    default: dev
+  # Lê o ficheiro .env da pasta do backend (se existir) como se fossem propriedades.
+  config:
+    import: optional:file:.env[.properties]
+
+  # Virtual threads (Java 21): cada pedido corre numa thread "leve".
+  # Ótimo para nós, porque passamos muito tempo à espera de APIs externas (tradução, voz, IA).
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/languify}
+    username: ${DB_USER:languify}
+    password: ${DB_PASSWORD:languify}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+
+  jpa:
+    # Desligado de propósito: obriga a carregar tudo o que é preciso dentro dos serviços
+    # (evita queries escondidas na camada web e o famoso LazyInitializationException).
+    open-in-view: false
+    hibernate:
+      # O esquema é 100% gerido pelo Flyway (src/main/resources/db/migration).
+      ddl-auto: none
+    properties:
+      hibernate:
+        # Carrega coleções lazy em lotes de 50 → evita o problema N+1.
+        default_batch_fetch_size: 50
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      # Em produção com Redis protegido: password: ${REDIS_PASSWORD}
+
+  servlet:
+    multipart:
+      # Limite de upload para áudio (o validador da app aplica também o seu próprio limite).
+      max-file-size: 10MB
+      max-request-size: 11MB
+
+  mvc:
+    # Erros devolvidos no formato standard RFC 9457 (application/problem+json).
+    problemdetails:
+      enabled: true
+
+  # Timeouts de TODOS os RestClient criados a partir do builder do Spring (tradução, voz, IA, mapas).
+  http:
+    client:
+      connect-timeout: 5s
+      read-timeout: 30s
+
+  # ---------------------------------------------------------------
+  # Spring AI — modelo de linguagem para o agente contextual.
+  # Funciona com qualquer API compatível com OpenAI:
+  #   OpenAI → https://api.openai.com      Groq → https://api.groq.com/openai
+  #   Ollama (local, grátis) → http://localhost:11434
+  # ---------------------------------------------------------------
+  ai:
+    model:
+      chat: openai
+      # Desligamos o que não usamos para não criar beans desnecessários.
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      api-key: ${LLM_API_KEY:not-configured}
+      base-url: ${LLM_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${LLM_MODEL:gpt-4o-mini}
+          temperature: 0.3
+
+server:
+  port: ${PORT:8080}
+  # Ao desligar, termina os pedidos em curso antes de fechar (importante em deploys).
+  shutdown: graceful
+  # Confia nos headers X-Forwarded-* quando estamos atrás de um proxy/load balancer.
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: languify
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+# ---------------------------------------------------------------
+# Resilience4j — proteção contra APIs externas lentas ou em baixo.
+# Cada fornecedor (deepl, libretranslate, whisper, ...) ganha o seu próprio
+# circuit breaker com esta configuração por defeito.
+# ---------------------------------------------------------------
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 20
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+  retry:
+    configs:
+      default:
+        max-attempts: 2
+        wait-duration: 300ms
+
+# ---------------------------------------------------------------
+# Configuração própria do Languify (classes *Properties no código).
+# ---------------------------------------------------------------
+languify:
+  security:
+    jwt:
+      # Gera com: openssl rand -base64 48
+      secret: ${JWT_SECRET:}
+      issuer: languify
+      access-token-ttl: 15m
+      refresh-token-ttl: 30d
+    cors:
+      allowed-origin-patterns: ${CORS_ALLOWED_ORIGINS:http://localhost:*}
+    oidc:
+      # IDs de cliente OAuth (separados por vírgula). Vazio = login social desligado.
+      google-client-ids: ${GOOGLE_CLIENT_IDS:}
+      apple-client-ids: ${APPLE_CLIENT_IDS:}
+
+  rate-limit:
+    enabled: true
+    auth-requests-per-minute: 20
+    api-requests-per-minute: 300
+
+  translation:
+    # Ordem de preferência. Fornecedores sem chave configurada são ignorados.
+    # "mock" nunca falha (útil em dev); em produção remove-o desta lista.
+    providers: ${TRANSLATION_PROVIDERS:llm,deepl,libretranslate,mock}
+    cache-ttl: 7d
+    deepl:
+      api-key: ${DEEPL_API_KEY:}
+      base-url: ${DEEPL_BASE_URL:https://api-free.deepl.com}
+    libretranslate:
+      base-url: ${LIBRETRANSLATE_URL:}
+      api-key: ${LIBRETRANSLATE_API_KEY:}
+
+  speech:
+    # "whisper" (API compatível com OpenAI) ou "mock" (transcrição falsa para dev).
+    provider: ${STT_PROVIDER:mock}
+    max-file-size-bytes: 10485760
+    whisper:
+      base-url: ${STT_BASE_URL:https://api.openai.com/v1}
+      api-key: ${STT_API_KEY:}
+      model: ${STT_MODEL:whisper-1}
+
+  agent:
+    enabled: ${AGENT_ENABLED:false}
+    context-messages: 10
+    max-requests-per-hour: 30
+
+  location:
+    reverse-geocoding-enabled: ${GEOCODING_ENABLED:false}
+    nominatim-url: ${NOMINATIM_URL:https://nominatim.openstreetmap.org}
+    user-agent: ${GEOCODING_USER_AGENT:Languify/1.0}
+
+  notifications:
+    fcm:
+      enabled: ${FCM_ENABLED:false}
+      credentials-file: ${FCM_CREDENTIALS_FILE:}
+
+  realtime:
+    presence-ttl: 90s

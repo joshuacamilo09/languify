@@ -1,0 +1,9 @@
+# Liga o Grafana ao Prometheus automaticamente (sem configurar à mão).
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true

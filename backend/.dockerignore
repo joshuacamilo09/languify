@@ -1,0 +1,12 @@
+# O que NÃO vai para dentro da imagem Docker (build mais rápido e sem segredos).
+target/
+.idea/
+*.iml
+.vscode/
+.env
+.env.*
+!.env.example
+*.log
+load-tests/
+docs/
+docker/

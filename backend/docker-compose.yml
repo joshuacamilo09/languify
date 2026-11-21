@@ -1,0 +1,101 @@
+# =====================================================================
+# Ambiente completo do Languify em Docker.
+#
+#   docker compose up -d                      → Postgres + Redis + API
+#   docker compose up -d postgres redis       → só as dependências (API no IntelliJ)
+#   docker compose --profile translation up   → + LibreTranslate local (tradução grátis)
+#   docker compose --profile observability up → + Prometheus + Grafana
+#   docker compose down                       → pára tudo (os dados ficam no volume)
+#   docker compose down -v                    → pára e APAGA os dados
+# =====================================================================
+name: languify
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: languify
+      POSTGRES_USER: ${DB_USER:-languify}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-languify}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-languify} -d languify"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Dentro do Docker, os serviços falam pelo nome (postgres, redis), não por localhost.
+      DB_URL: jdbc:postgresql://postgres:5432/languify
+      REDIS_HOST: redis
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ---------- Opcional: tradução open source local ----------
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    profiles: ["translation"]
+    environment:
+      # Carregar só algumas línguas torna o arranque muito mais rápido.
+      LT_LOAD_ONLY: "en,pt,es,fr,de,it"
+    ports:
+      - "5000:5000"
+    volumes:
+      - libretranslate-models:/home/libretranslate/.local
+
+  # ---------- Opcional: observabilidade ----------
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    profiles: ["observability"]
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    profiles: ["observability"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+volumes:
+  pgdata:
+  redisdata:
+  libretranslate-models:
