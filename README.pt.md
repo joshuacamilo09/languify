@@ -1,11 +1,17 @@
 # Languify 🌍
 
+[English](README.md) · **Português**
+
 > **Fala na tua língua. Ouve na deles.** Conversação e tradução por voz em tempo real, com um agente de IA que entende o contexto da conversa e um mapa das tuas conversas pelo mundo.
 
 | | |
 |---|---|
 | **Backend** | Java 21 · Spring Boot 3.5 · PostgreSQL + PostGIS · Redis · WebSocket/STOMP · Spring AI · Resilience4j · Flyway · Testcontainers · Docker · Prometheus/Grafana |
 | **App** | Flutter · Riverpod · go_router · Dio · STOMP · gravação de voz + TTS · flutter_map · design system próprio (Languify · Legenda, claro/escuro, acessível) |
+
+## Estado
+
+**Em desenvolvimento.** O backend está implementado e corre localmente com Docker, mas ainda não está em produção. A app Flutter está em curso: tem os ecrãs principais ligados à API, mas faltam o projeto iOS e as permissões de microfone e localização no Android. O login Google/Apple e as notificações push têm código, mas ainda não foram configurados com credenciais reais.
 
 ## O que faz
 
@@ -23,7 +29,6 @@ languify/
 ├── backend/                  API Spring Boot            → backend/README.md
 ├── frontend/                 App Flutter                → frontend/README.md
 ├── docs/ROADMAP.md           Milestones e sprints até às lojas
-├── GUIA_DE_LEITURA_E_TESTES.md  Ordem para ler, analisar e testar o projeto (importável no Notion)
 └── .github/workflows/        CI do backend e da app
 ```
 
@@ -53,8 +58,7 @@ Sem chaves de API, tudo funciona em modo de desenvolvimento: tradução e voz "m
 - [Backend: arquitetura, API, segurança, escalabilidade, testes, deploy](backend/README.md)
 - [Decisões técnicas (ADRs)](backend/docs/adr/README.md)
 - [App: ecrãs, configuração nativa, estrutura](frontend/README.md)
-- [Guia de leitura, análise e testes](GUIA_DE_LEITURA_E_TESTES.md)
-- [Roadmap até às lojas](docs/ROADMAP.md)
+- [Roadmap (plano inicial)](docs/ROADMAP.md)
 
 ---
 
