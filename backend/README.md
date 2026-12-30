@@ -133,7 +133,7 @@ Toda a configuração sensível vem de **variáveis de ambiente** (ou do `.env`)
 | Variável | Para quê | Default |
 |---|---|---|
 | `JWT_SECRET` | **Obrigatória.** Chave HMAC (Base64, ≥ 32 bytes) | - |
-| `DB_URL` / `DB_USER` / `DB_PASSWORD` | PostgreSQL | `localhost:5432/languify` |
+| `DB_URL` / `DB_USER` / `DB_PASSWORD` | PostgreSQL | `localhost:5433/languify` |
 | `REDIS_HOST` / `REDIS_PORT` | Redis | `localhost:6379` |
 | `TRANSLATION_PROVIDERS` | Ordem dos tradutores | `llm,deepl,libretranslate,mock` |
 | `DEEPL_API_KEY` | DeepL (grátis até 500k caracteres/mês) | - |
