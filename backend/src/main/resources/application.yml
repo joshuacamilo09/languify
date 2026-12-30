@@ -27,7 +27,7 @@ spring:
       enabled: true
 
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/languify}
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/languify}
     username: ${DB_USER:languify}
     password: ${DB_PASSWORD:languify}
     hikari:
