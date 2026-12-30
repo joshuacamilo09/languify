@@ -11,7 +11,9 @@
 
 ## Estado
 
-**Em desenvolvimento.** O backend está implementado e corre localmente com Docker, mas ainda não está em produção. A app Flutter está em curso: tem os ecrãs principais ligados à API, mas faltam o projeto iOS e as permissões de microfone e localização no Android. O login Google/Apple e as notificações push têm código, mas ainda não foram configurados com credenciais reais.
+**Concluído em dezembro de 2026.** O backend Spring Boot e a app Flutter correm localmente, com Docker e um emulador.
+
+Algumas funções precisam das tuas próprias credenciais: DeepL (tradução), uma API compatível com Whisper (voz), um fornecedor de LLM (agente, desligado por defeito) e Google, Apple e Firebase (login social e notificações push).
 
 ## O que faz
 
@@ -28,7 +30,7 @@
 languify/
 ├── backend/                  API Spring Boot            → backend/README.md
 ├── frontend/                 App Flutter                → frontend/README.md
-├── docs/ROADMAP.md           Milestones e sprints até às lojas
+├── docs/ROADMAP.md           Plano inicial (referência)
 └── .github/workflows/        CI do backend e da app
 ```
 
