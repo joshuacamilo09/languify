@@ -4,7 +4,7 @@
 
 > Speak your language, hear theirs. Real-time text and voice translation for two people who don't share a language.
 
-Personal project, **in development**. The backend is implemented and runs locally with Docker; the mobile app is in progress.
+Personal project, **completed in December 2026**: a Spring Boot backend and a Flutter app, both running locally with Docker and an emulator.
 
 ![Languify API in Swagger UI](docs/images/swagger.png)
 
@@ -36,20 +36,18 @@ Some decisions worth a look:
 
 The ADRs, code comments and detailed docs are in Portuguese.
 
-## Status
+## Features
 
-| Area | State |
-|---|---|
-| Email/password auth, JWT, refresh token rotation | Implemented, integration tests |
-| Remote and face-to-face conversations, STOMP messaging | Implemented, integration tests |
-| Presence, typing indicators, read receipts | Implemented |
-| Voice messages (validation, transcription, translation) | Implemented, tested with a mock transcriber |
-| Translation with fallback and caching | Implemented, unit tests |
-| Full-text search, map queries, data export, account deletion | Implemented, integration tests |
-| LLM features (context-aware translation, explanations, reply suggestions, summaries) | Implemented, off by default, no automated tests yet |
-| Google/Apple sign-in, push notifications | Code in place, not yet configured with real credentials |
-| Flutter app | In progress: main screens connected to the API; iOS project and Android microphone/location permissions still missing |
-| Production deployment | Planned |
+- **Remote conversations:** two people, two phones, each in their own language, with presence, typing indicators and read receipts.
+- **Face-to-face mode:** one phone, split screen, with translations read aloud.
+- **Voice messages:** recording, validation, transcription and translation.
+- **AI agent (optional):** context-aware translation, slang and culture explanations, reply suggestions and summaries.
+- **History and map:** full-text search across conversations and a map of where they happened.
+- **Accounts and privacy:** email/password login with refresh token rotation, data export and account deletion.
+
+Authentication, messaging, access rules, search, map queries and account deletion are covered by integration tests with Testcontainers; translation fallback and caching by unit tests.
+
+**Needs your own credentials:** DeepL (translation), a Whisper-compatible API (speech), an LLM provider (AI agent, off by default), and Google, Apple and Firebase (social sign-in and push notifications).
 
 ## Running it
 
@@ -69,6 +67,8 @@ Swagger UI: <http://localhost:8080/swagger-ui.html>
 ./scripts/smoke-test.sh   # end-to-end checks against the running API (needs jq)
 ```
 
+To run the app, follow the native setup in the [app README](frontend/README.md) and then use `flutter run`.
+
 For real translations, set `DEEPL_API_KEY` in `.env`. All settings are listed in the [backend README](backend/README.md).
 
 ## Documentation (Portuguese)
@@ -76,7 +76,7 @@ For real translations, set `DEEPL_API_KEY` in `.env`. All settings are listed in
 - [Backend: architecture, API, security, tests](backend/README.md)
 - [Architecture decision records](backend/docs/adr/README.md)
 - [Flutter app](frontend/README.md)
-- [Roadmap (initial plan)](docs/ROADMAP.md)
+- [Roadmap (initial plan, kept for reference)](docs/ROADMAP.md)
 
 ---
 
