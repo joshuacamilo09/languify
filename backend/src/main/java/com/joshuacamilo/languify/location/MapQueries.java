@@ -67,7 +67,7 @@ public class MapQueries {
             WHERE c.location IS NOT NULL
               AND c.latitude BETWEEN :minLat AND :maxLat
               AND c.longitude BETWEEN :minLng AND :maxLng
-              AND """
+              AND\s"""
                 + where
                 + """
 
