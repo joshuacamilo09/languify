@@ -32,6 +32,14 @@ jobs:
       - name: Compilar e testar
         run: ./mvnw -B verify
 
+      # Sem Docker, os testes de integração são saltados sem falhar. No CI isso é um erro.
+      - name: Confirmar que nenhum teste foi saltado
+        run: |
+          if grep -HE 'Skipped: [1-9]' target/surefire-reports/*.txt; then
+            echo "::error::Há testes saltados (o Testcontainers não encontrou o Docker?)"
+            exit 1
+          fi
+
       - name: Relatório de cobertura
         if: always()
         uses: actions/upload-artifact@v4

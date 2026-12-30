@@ -41,6 +41,9 @@
         <firebase-admin.version>9.2.0</firebase-admin.version>
         <jacoco.version>0.8.12</jacoco.version>
         <spotless.version>2.43.0</spotless.version>
+        <!-- Substitui a 1.21.3 do Spring Boot: essa versão pede uma API do Docker que o Docker 29 já
+             não aceita, e os testes de integração eram saltados em silêncio. -->
+        <testcontainers.version>1.21.4</testcontainers.version>
     </properties>
 
     <!-- BOM do Spring AI: alinha as versões de todos os módulos spring-ai-*. -->
