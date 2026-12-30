@@ -21,7 +21,6 @@ As datas são uma referência, não um contrato. Ajusta-as às épocas de exames
 8. [Fase D — Lançamento](#fase-d--lançamento)
 9. [Custos](#9-custos)
 10. [Como trabalhamos](#10-como-trabalhamos)
-11. [O que vai para o CV](#11-o-que-vai-para-o-cv)
 
 ---
 
@@ -503,19 +502,3 @@ Valores indicativos: confirma os preços atuais antes de te inscreveres.
 - Nenhum segredo no repo, nunca.
 - Quando houver uma decisão técnica importante, escreve-se um ADR curto em `docs/adr/`. É ótimo material para entrevistas.
 - Se um sprint derrapar, empurra-se o calendário em vez de cortar testes.
-
----
-
-## 11. O que vai para o CV
-
-Quando o M4 estiver feito, já dá para pôr algo assim (ajusta aos números reais):
-
-> **Languify** — App de tradução por voz em tempo real · Java 21, Spring Boot, PostgreSQL/PostGIS, Redis, WebSocket/STOMP, Flutter
-> - Backend com mensagens em tempo real por WebSocket/STOMP, escalado horizontalmente com Redis pub/sub; testado com X ligações simultâneas.
-> - Pipeline de voz → texto → tradução com fornecedores intercambiáveis (padrão Strategy), circuit breakers e cache, com latência p95 de X ms.
-> - Agente contextual com Spring AI: tradução consciente do contexto, explicações culturais e sugestões de resposta, com rate limiting e controlo de custos.
-> - Autenticação JWT com refresh tokens rotativos, Google e Apple Sign-In; conformidade RGPD (exportação e eliminação de dados).
-> - CI/CD com GitHub Actions, testes de integração com Testcontainers (X% de cobertura), observabilidade com Prometheus/Grafana.
-> - App Flutter publicada na App Store e no Google Play.
-
-O link do repo + Swagger + vídeo de demo valem mais do que qualquer bullet.
